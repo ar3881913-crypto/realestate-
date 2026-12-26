@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>EstateAI Omni | Smart Real Estate & Universal AI Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="chat-wrapper">
+    <!-- Chat History Slide-Over Drawer -->
+    <div id="history-overlay" class="history-overlay" style="display: none;"></div>
+    <aside id="history-drawer" class="history-drawer">
+      <div class="history-drawer-header">
+        <div class="history-drawer-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Chat History</span>
+        </div>
+        <button id="close-history-btn" class="icon-btn close-history-btn" title="Close History">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="history-drawer-actions">
+        <button id="drawer-new-chat-btn" class="drawer-new-chat-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>+ New Chat</span>
+        </button>
+      </div>
+
+      <div id="history-list" class="history-list">
+        <!-- Dynamic list of previous chats -->
+      </div>
+
+      <div class="history-drawer-footer">
+        <button id="clear-all-history-btn" class="clear-all-history-btn" title="Clear All Saved Chats">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          <span>Clear All History</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast-pill" class="toast-pill" style="display: none;">
+      <span class="toast-icon">✨</span>
+      <span id="toast-text">New chat started</span>
+    </div>
+
+    <!-- Chat Header -->
+    <header class="chat-header">
+      <div class="brand">
+        <!-- History Drawer Toggle Button -->
+        <button id="history-toggle-btn" class="icon-btn history-toggle-btn" title="View Chat History">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="avatar-ring">
+          <div class="ai-avatar">🏡</div>
+          <span class="status-dot"></span>
+        </div>
+        <div class="brand-info">
+          <h1>EstateAI <span class="brand-tag">Omni</span></h1>
+          <p class="subtitle">Property Expert & Universal AI Consultant</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- New Chat Button -->
+        <button id="new-chat-btn" class="new-chat-btn" title="Start a New Chat (Alt+N)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span class="new-chat-label">New Chat</span>
+        </button>
+
+        <!-- Voice Reply Toggle (Default OFF: Speaks only when requested) -->
+        <button id="voice-toggle-btn" class="voice-toggle-btn" title="Toggle Auto Voice Note Replies">
+          <span class="voice-indicator-icon">🔇</span>
+          <span class="voice-label">Auto Voice: OFF</span>
+        </button>
+
+        <div class="model-badge" style="display: none !important;">
+          <span class="badge-dot"></span>
+          <select id="model-select" class="model-dropdown" title="Select Model">
+            <option value="openai/gpt-oss-120b">OpenAI GPT OSS 120B</option>
+            <option value="openai/gpt-oss-20b">OpenAI GPT OSS 20B</option>
+            <option value="qwen/qwen3.8-27b">Qwen 3.8 27B</option>
+            <option value="allam-2-7b">Allam 2 7B</option>
+          </select>
+        </div>
+
+        <button id="clear-btn" class="icon-btn" title="Clear Current Chat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Messages Container -->
+    <main class="chat-messages" id="chat-messages">
+      <!-- Welcome Card -->
+      <div class="welcome-card" id="welcome-card">
+        <div class="welcome-icon">🏡</div>
+        <h2>Welcome to EstateAI Omni</h2>
+        <p>Your Real Estate Consultant & Universal AI Advisor. Ask me anything about property, buying, renting, ROI, or any general question on any topic — by typing or sending a <strong>Voice Note</strong>!</p>
+        
+        <div class="features-badge-row">
+          <span class="feature-pill">🎙️ Voice Notes (Bidirectional)</span>
+          <span class="feature-pill">🏡 Property Advisory</span>
+          <span class="feature-pill">🌐 Universal Knowledge</span>
+          <span class="feature-pill">🗣️ English & Urdu</span>
+        </div>
+
+        <div class="suggestion-chips">
+          <button class="chip" data-prompt="I am looking to buy a house or flat. Can you help me find the right property?">
+            🏡 I want to buy a house or flat
+          </button>
+          <button class="chip" data-prompt="What are the essential legal documents and steps to verify before purchasing a property?">
+            📑 Property verification & legal checklist
+          </button>
+          <button class="chip" data-prompt="Mujhe real estate investment ke best methods aur high rental yield areas ke bare mein batayein.">
+            📈 Real estate investment & ROI advice
+          </button>
+          <button class="chip" data-prompt="Aap real estate ke alawa meri kin cheezon mein madad kar sakte hain? Mujhe explain karein.">
+            💡 Universal Help (Science, Tech, General Q&A)
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Typing Indicator -->
+    <div class="typing-indicator" id="typing-indicator" style="display: none;">
+      <div class="ai-avatar-mini">🤖</div>
+      <div class="dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <span class="typing-text">EstateAI is thinking...</span>
+    </div>
+
+    <!-- Chat Input Area -->
+    <footer class="chat-input-area">
+      <!-- Active Voice Recording Interface -->
+      <div id="recording-bar" class="recording-bar" style="display: none;">
+        <div class="rec-status-wrap">
+          <span class="rec-pulse-dot"></span>
+          <span class="rec-timer" id="record-timer">00:00</span>
+        </div>
+        
+        <div class="rec-waveform">
+          <span class="rec-wave-bar"></span>
+          <span class="rec-wave-bar"></span>
+          <span class="rec-wave-bar"></span>
+          <span class="rec-wave-bar"></span>
+          <span class="rec-wave-bar"></span>
+          <span class="rec-wave-bar"></span>
+          <span class="rec-wave-bar"></span>
+          <span class="rec-wave-bar"></span>
+          <span class="rec-wave-bar"></span>
+          <span class="rec-wave-bar"></span>
+        </div>
+
+        <div class="rec-transcript-preview" id="rec-preview">Listening... speak now</div>
+
+        <div class="rec-controls">
+          <button type="button" id="cancel-record-btn" class="rec-btn cancel-btn" title="Cancel Recording">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <button type="button" id="send-record-btn" class="rec-btn send-rec-btn" title="Send Voice Note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Chat Form -->
+      <form id="chat-form" class="input-form">
+        <div class="input-container">
+          <button type="button" id="mic-btn" class="mic-btn" title="Record Voice Note" aria-label="Record Voice Note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </button>
+          
+          <textarea 
+            id="user-input" 
+            placeholder="Type a message or tap 🎙️ to send a voice note..." 
+            rows="1"
+            autocomplete="off"
+          ></textarea>
+
+          <button type="submit" id="send-btn" class="send-btn" aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </form>
+      <div class="input-footer">
+        <span>EstateAI Omni &bull; Voice & Text Property & Universal AI Advisor</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
