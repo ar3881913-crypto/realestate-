@@ -1166,7 +1166,7 @@ async function processAssistantResponse() {
             (response.status === 404 && !contentType.includes("application/json"))
           ) {
             if (response.status === 404 && !contentType.includes("application/json")) {
-              lastErrorMessage = "Backend endpoint /api/chat not found. Deploy this folder on Netlify with netlify/functions and set GROQ_API_KEY in Netlify Environment Variables.";
+              lastErrorMessage = "Backend endpoint /api/chat not found. Make sure api/chat.js is deployed on Vercel and GROQ_API_KEY is set in Vercel Environment Variables.";
             }
             fatalError = true;
             throw new Error(lastErrorMessage);
